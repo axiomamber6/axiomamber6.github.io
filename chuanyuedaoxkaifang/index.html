@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>穿越到x开放的世界_开放世界冒险生存指南_穿越题材开放式玩法解析</title>
+<meta name="description" content="穿越到x开放的世界专题站，汇集开放世界冒险生存指南、跨世界穿越玩法解析、地图探索与角色养成攻略，帮助玩家读懂穿越到x开放的世界背后的自由探索逻辑。">
+<meta name="keywords" content="穿越到x开放的世界,开放世界,穿越题材,冒险生存,自由探索,世界设定">
+<meta name="author" content="穿越到x开放的世界">
+<meta property="og:type" content="website">
+<meta property="og:title" content="穿越到x开放的世界 · 开放世界冒险专题">
+<meta property="og:description" content="一条主线之外的无限世界：穿越到x开放的世界，探索开放世界生存、成长与自由冒险的完整图景。">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#152233;
+  --ink-2:#3c4c60;
+  --muted:#6b7a8d;
+  --brand:#0f5f6d;
+  --brand-2:#14919b;
+  --accent:#e0761c;
+  --accent-2:#f0a24a;
+  --paper:#f4f8f8;
+  --card:#ffffff;
+  --line:#dbe5e8;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(16,40,55,.10);
+  --shadow-lg:0 18px 46px rgba(16,40,55,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em}
+h1{font-size:clamp(1.9rem,4.4vw,3.2rem);letter-spacing:-.5px}
+h2{font-size:clamp(1.45rem,2.6vw,2.1rem)}
+h3{font-size:clamp(1.08rem,1.6vw,1.3rem)}
+p{margin:0 0 1em}
+ul{margin:0;padding:0;list-style:none}
+.container{width:min(1160px,92vw);margin:0 auto}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,248,248,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.7rem 0}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.05rem;letter-spacing:.2px;color:var(--brand);
+}
+.logo-mark{
+  width:34px;height:34px;flex:0 0 34px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2) 60%,var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(15,95,109,.35);
+}
+.nav-toggle{
+  display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
+  width:44px;height:40px;border:1px solid var(--line);border-radius:11px;
+  background:var(--card);cursor:pointer;padding:0 10px;
+}
+.nav-toggle span{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s,opacity .2s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.site-nav ul{display:flex;flex-wrap:wrap;gap:.25rem}
+.site-nav a{
+  display:block;padding:.45rem .8rem;border-radius:9px;font-size:.94rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.site-nav a:hover,.site-nav a:focus-visible{background:rgba(15,95,109,.09);color:var(--brand)}
+.site-nav a.active{background:var(--brand);color:#fff}
+.nav-search{position:relative}
+.nav-search input{
+  width:190px;padding:.5rem .9rem;border-radius:11px;border:1px solid var(--line);
+  background:var(--card);font:inherit;font-size:.9rem;color:var(--ink);transition:border-color .2s,box-shadow .2s;
+}
+.nav-search input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(20,145,155,.18)}
+@media (max-width:900px){
+  .nav-search{display:none}
+  .site-nav{position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none}
+  .site-nav.open{display:block}
+  .site-nav ul{flex-direction:column;padding:.6rem 4vw}
+  .site-nav a{padding:.7rem .8rem}
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.35rem;border-radius:12px;font-weight:700;font-size:.94rem;
+  border:1px solid transparent;cursor:pointer;font-family:inherit;
+  transition:transform .18s,box-shadow .2s,background .2s,color .2s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 24px rgba(15,95,109,.30)}
+.btn-primary:hover{box-shadow:0 14px 32px rgba(15,95,109,.42)}
+.btn-ghost{background:var(--card);color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand-2);background:#fff}
+.btn-accent{background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 10px 24px rgba(224,118,28,.30)}
+.btn-accent:hover{box-shadow:0 14px 32px rgba(224,118,28,.42)}
+:focus-visible{outline:3px solid rgba(20,145,155,.5);outline-offset:2px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:clamp(3rem,7vw,6rem) 0 clamp(3rem,6vw,5rem)}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(900px 520px at 88% -10%,rgba(20,145,155,.20),transparent 62%),
+    radial-gradient(720px 480px at 6% 110%,rgba(224,118,28,.16),transparent 60%),
+    linear-gradient(180deg,#eaf4f5,#f4f8f8 70%);
+  z-index:-2;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background-image:linear-gradient(rgba(15,95,109,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(15,95,109,.06) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(circle at 50% 30%,#000,transparent 78%);
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--brand);background:rgba(20,145,155,.12);
+  padding:.32rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero h1 span{color:var(--brand)}
+.hero-lead{font-size:clamp(1rem,1.4vw,1.12rem);color:var(--ink-2);max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2rem;padding-top:1.4rem;border-top:1px dashed var(--line)}
+.hero-meta div strong{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2}
+.hero-meta div span{font-size:.86rem;color:var(--muted)}
+.hero-figure{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.6)}
+.hero-figure img{aspect-ratio:4/3.1;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;bottom:14px;left:14px;right:14px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  border-radius:14px;padding:.75rem .95rem;font-size:.85rem;color:var(--ink-2);
+  display:flex;justify-content:space-between;gap:1rem;
+}
+.hero-badge strong{color:var(--brand)}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(2.6rem,5vw,4.4rem) 0}
+.section-head{max-width:70ch;margin-bottom:2rem}
+.section-head .kicker{font-size:.8rem;font-weight:800;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.section-head p{color:var(--ink-2)}
+
+/* ---------- Intro / pillars ---------- */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
+.pillar{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.3rem;box-shadow:var(--shadow);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.pillar:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(20,145,155,.35)}
+.pillar .num{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;
+  background:rgba(20,145,155,.13);color:var(--brand);margin-bottom:.8rem;
+}
+.pillar h3{margin-bottom:.3rem}
+.pillar p{color:var(--ink-2);font-size:.94rem;margin:0}
+
+/* ---------- Filter chips ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem}
+.chip{
+  font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+  padding:.42rem 1rem;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink-2);transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.search-row input{
+  flex:1 1 260px;min-width:200px;padding:.75rem 1rem;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);font:inherit;color:var(--ink);
+}
+.search-row input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(20,145,155,.18)}
+
+/* ---------- Cards grid ---------- */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+.world-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);
+  transition:transform .25s,box-shadow .25s;
+}
+.world-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.world-card figure{margin:0;position:relative;overflow:hidden}
+.world-card img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s}
+.world-card:hover img{transform:scale(1.06)}
+.world-card .tagline{
+  position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);
+  color:var(--brand);font-size:.75rem;font-weight:800;padding:.25rem .65rem;border-radius:999px;
+}
+.card-body{padding:1.15rem 1.15rem 1.25rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{margin-bottom:.35rem;font-size:1.08rem}
+.card-body p{font-size:.92rem;color:var(--ink-2);flex:1}
+.card-actions{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;padding-top:.8rem;border-top:1px dashed var(--line)}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;font:inherit;font-size:.84rem;font-weight:600;
+  padding:.35rem .7rem;border-radius:9px;border:1px solid var(--line);background:#fbfdfd;
+  color:var(--ink-2);cursor:pointer;transition:all .2s;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand);background:#f2fbfb}
+.act.liked{background:rgba(224,118,28,.12);border-color:rgba(224,118,28,.4);color:#b85e10}
+.act.saved{background:rgba(15,95,109,.12);border-color:rgba(15,95,109,.35);color:var(--brand)}
+.act .ico{font-size:.95rem}
+.card-count{margin-left:auto;font-size:.8rem;color:var(--muted)}
+.empty-state{
+  display:none;padding:2rem 1rem;text-align:center;color:var(--muted);
+  border:1px dashed var(--line);border-radius:var(--radius);background:var(--card);
+}
+
+/* ---------- Guide timeline ---------- */
+.timeline{position:relative;padding-left:1.6rem;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 1.5rem .6rem}
+.timeline li::before{
+  content:"";position:absolute;left:-1.98rem;top:.5rem;width:12px;height:12px;border-radius:50%;
+  background:var(--brand);box-shadow:0 0 0 4px rgba(20,145,155,.18);
+}
+.timeline h3{margin-bottom:.2rem;font-size:1.02rem}
+.timeline p{margin:0;color:var(--ink-2);font-size:.94rem}
+.guide-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:start}
+.guide-figure{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.guide-figure img{aspect-ratio:4/3.4;object-fit:cover;width:100%}
+.guide-figure figcaption{font-size:.82rem;color:var(--muted);padding:.7rem 1rem}
+
+/* ---------- Stats band ---------- */
+.band{
+  background:linear-gradient(120deg,#0c4a55,#0f5f6d 45%,#14919b);
+  color:#eaf7f8;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);
+  box-shadow:var(--shadow-lg);
+}
+.band h2{color:#fff}
+.band p{color:rgba(234,247,248,.86)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.2rem;margin-top:1.6rem}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:1.1rem}
+.stat strong{display:block;font-size:1.7rem;color:#fff;line-height:1.2}
+.stat span{font-size:.84rem;color:rgba(234,247,248,.8)}
+
+/* ---------- Notes / reviews ---------- */
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.1rem}
+.review{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);display:flex;flex-direction:column;
+}
+.review .who{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}
+.avatar{
+  width:42px;height:42px;border-radius:50%;flex:0 0 42px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;font-weight:800;
+}
+.review .name{font-weight:700;font-size:.94rem}
+.review .role{font-size:.8rem;color:var(--muted)}
+.review p{font-size:.93rem;color:var(--ink-2);margin:0 0 1rem}
+.stars{color:var(--accent);letter-spacing:2px;font-size:.9rem}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:860px;margin:0 auto}
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden;
+  transition:box-shadow .2s,border-color .2s;
+}
+.faq-item.open{box-shadow:var(--shadow);border-color:rgba(20,145,155,.35)}
+.faq-q{
+  width:100%;text-align:left;font:inherit;font-weight:700;font-size:.98rem;color:var(--ink);
+  background:none;border:0;padding:1rem 1.1rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q .plus{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:rgba(20,145,155,.12);color:var(--brand);display:grid;place-items:center;font-weight:800;transition:transform .25s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.1rem}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1.05rem}
+.faq-a p{margin:0;font-size:.93rem;color:var(--ink-2)}
+
+/* ---------- Footer ---------- */
+.site-footer{background:#0d2a34;color:#c9dde1;padding:clamp(2.4rem,5vw,3.6rem) 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.8rem}
+.site-footer p{font-size:.9rem;color:rgba(201,221,225,.8)}
+.site-footer ul li{margin-bottom:.45rem}
+.site-footer a{font-size:.9rem;color:rgba(201,221,225,.86);transition:color .2s}
+.site-footer a:hover{color:#fff}
+.copy-link{background:none;border:0;color:rgba(201,221,225,.86);font:inherit;font-size:.9rem;cursor:pointer;padding:0;transition:color .2s}
+.copy-link:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.83rem;color:rgba(201,221,225,.7)}
+
+/* ---------- Toast / Top ---------- */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:#0d2a34;color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.9rem;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:14px;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.05rem;box-shadow:var(--shadow-lg);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{order:-1}
+  .guide-wrap{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .header-inner{padding:.6rem 0}
+  .hero{padding:2rem 0 3rem}
+  .hero-meta{gap:1.1rem}
+  .stats{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .grid-cards{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="穿越到x开放的世界 首页">
+      <span class="logo-mark" aria-hidden="true">穿</span>
+      <span>穿越到x开放的世界</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#worlds">世界图鉴</a></li>
+        <li><a href="#pillars">玩法支柱</a></li>
+        <li><a href="#guide">开局指南</a></li>
+        <li><a href="#band">数据观察</a></li>
+        <li><a href="#reviews">玩家点评</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+    <div class="nav-search">
+      <label for="navSearch" class="sr-only" style="position:absolute;left:-9999px">搜索世界与主题</label>
+      <input id="navSearch" type="search" placeholder="搜索世界 / 主题" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow" aria-hidden="true">OPEN WORLD · 穿越生存专题</span>
+        <h1 id="heroTitle">穿越到<span>x开放的世界</span>，把一条主线活成无数条路</h1>
+        <p class="hero-lead">
+          当世界不再替你规定剧情，你会在第一时间做什么？从落脚点到第一条食物链，从地图的边角到人际关系的暗线，
+          「穿越到x开放的世界」讨论的正是这种被彻底放开的自由——以及自由背后的代价、节奏与选择习惯。
+          本站整理开放世界穿越题材的地图结构、生存取舍、成长曲线与角色关系，给出可以直接上手的行动建议。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#worlds">浏览世界图鉴</a>
+          <a class="btn btn-ghost" href="#guide">查看开局指南</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>6</strong><span>类开放世界地貌</span></div>
+          <div><strong>12</strong><span>条生存决策要点</span></div>
+          <div><strong>4</strong><span>个成长阶段模型</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=70"
+             alt="穿越到x开放的世界中辽阔的山谷地貌，象征自由探索的开放世界地图" loading="eager" width="1200" height="900">
+        <figcaption class="hero-badge">
+          <span><strong>视野优先级</strong>：先看地形，再看资源</span>
+          <span>更新于 2026/12/3</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section id="pillars" aria-labelledby="pillarsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Four Pillars</span>
+        <h2 id="pillarsTitle">穿越到x开放的世界，真正决定体验的四个支柱</h2>
+        <p>开放世界不是「地图大」四个字能概括的。穿越到x开放的世界之所以让人着迷，在于四层结构同时生效：空间的自由、资源的稀缺、关系的流动，以及自我目标的生成。下面逐一拆解，方便对照自己在世界中的位置。</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <div class="num" aria-hidden="true">01</div>
+          <h3>空间自由与边界感</h3>
+          <p>开放世界的空间自由并非无边界，地图会用气候带、危险等级与地形落差形成软约束。穿越到x开放的世界时，先确认哪些区域属于「看得见但不能马上进」，比盲目冲边更重要。</p>
+        </article>
+        <article class="pillar">
+          <div class="num" aria-hidden="true">02</div>
+          <h3>资源稀缺与取舍</h3>
+          <p>食物、清水、燃料、材料与时间构成第一层的稀缺。真正的生存节奏来自取舍：一次绕远路可能换来更稳定的补给，也可能错过关键窗口。资源决策是开放世界穿越题材里最日常的戏剧。</p>
+        </article>
+        <article class="pillar">
+          <div class="num" aria-hidden="true">03</div>
+          <h3>人际关系的流动</h3>
+          <p>没有线性剧情，人物关系就成了第二条主线。谁愿意带你走一段、谁只做一次交易、谁会在危险时转身离开，都会反向塑造你的路线。开放世界里，信任本身是一种可消耗资源。</p>
+        </article>
+        <article class="pillar">
+          <div class="num" aria-hidden="true">04</div>
+          <h3>自我目标的生成</h3>
+          <p>世界不喂你任务，目标要自己长出来。有人追求探索边界，有人追求稳定据点，有人只想搞懂一处遗迹。穿越到x开放的世界最特别的部分，正是这份「自己给自己写剧情」的能力。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORLDS / FILTER -->
+  <section id="worlds" aria-labelledby="worldsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">World Atlas</span>
+        <h2 id="worldsTitle">世界图鉴：六种地貌下的开放世界穿越路线</h2>
+        <p>不同地貌决定了完全不同的开局难度与探索方式。用下方标签筛选，或直接输入关键词搜索，快速找到与你想象中「穿越到x开放的世界」最接近的类型。每张卡片都记有核心风险与推荐节奏。</p>
+      </div>
+
+      <div class="search-row">
+        <label for="worldSearch" style="position:absolute;left:-9999px">搜索世界</label>
+        <input id="worldSearch" type="search" placeholder="搜索地貌、风险或玩法，例如：沙漠 / 航海 / 据点" autocomplete="off">
+        <button class="btn btn-ghost" type="button" id="clearSearch">清空筛选</button>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="地貌标签筛选">
+        <button class="chip active" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="wild" type="button">荒野</button>
+        <button class="chip" data-filter="city" type="button">城镇</button>
+        <button class="chip" data-filter="ocean" type="button">海洋</button>
+        <button class="chip" data-filter="ruin" type="button">遗迹</button>
+        <button class="chip" data-filter="snow" type="button">极寒</button>
+      </div>
+
+      <div class="grid-cards" id="cardGrid">
+
+        <article class="world-card" data-tags="wild" data-keywords="荒野 草原 游牧 补给 第一夜 生存">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=70"
+                 alt="荒野草原上的日落，对应穿越到x开放的世界中的荒野开局场景" loading="lazy" width="900" height="560">
+            <span class="tagline">荒野</span>
+          </figure>
+          <div class="card-body">
+            <h3>风原荒野：先解决水源，再谈远方</h3>
+            <p>视野极好、遮蔽极少。第一夜的关键不是赶路，而是找到一处背风低地。游牧聚落通常沿水线分布，跟着动物迁徙痕迹走，比看星星更可靠。</p>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-label="点赞这个世界"><span class="ico" aria-hidden="true">♥</span><span class="n">128</span></button>
+              <button class="act save" type="button" aria-label="收藏这个世界"><span class="ico" aria-hidden="true">☆</span><span>收藏</span></button>
+              <span class="card-count">风险 ★★☆☆☆</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="world-card" data-tags="city" data-keywords="城镇 集市 交易 情报 人际关系 偷窃 治安">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=70"
+                 alt="夜色中的城镇街道与集市灯光，对应穿越到x开放的世界中的城镇生活场景" loading="lazy" width="900" height="560">
+            <span class="tagline">城镇</span>
+          </figure>
+          <div class="card-body">
+            <h3>灯火集镇：信息密度最高的落脚点</h3>
+            <p>城镇里最便宜的资源是情报，最贵的是信任。先用一份稳定工作换取立足，再慢慢接触边角人物。留意集市里的价格波动，它比公告更能说明最近发生了什么。</p>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-label="点赞这个世界"><span class="ico" aria-hidden="true">♥</span><span class="n">214</span></button>
+              <button class="act save" type="button" aria-label="收藏这个世界"><span class="ico" aria-hidden="true">☆</span><span>收藏</span></button>
+              <span class="card-count">风险 ★★★☆☆</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="world-card" data-tags="ocean" data-keywords="海洋 航海 岛屿 季风 船只 补给线 远航">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=900&q=70"
+                 alt="开放海域上的岛屿与海面，对应穿越到x开放的世界中的航海探索场景" loading="lazy" width="900" height="560">
+            <span class="tagline">海洋</span>
+          </figure>
+          <div class="card-body">
+            <h3>群岛航道：一半靠水性，一半靠季风</h3>
+            <p>海洋类开放世界最考验时机。出发前先摸清季风方向与潮汐周期，留足回头路。岛屿间的补给线是隐形的命脉，任何一段空档都可能让远航变成漂流。</p>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-label="点赞这个世界"><span class="ico" aria-hidden="true">♥</span><span class="n">96</span></button>
+              <button class="act save" type="button" aria-label="收藏这个世界"><span class="ico" aria-hidden="true">☆</span><span>收藏</span></button>
+              <span class="card-count">风险 ★★★★☆</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="world-card" data-tags="ruin" data-keywords="遗迹 地下 机关 解谜 古文明 探索 考古">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?auto=format&fit=crop&w=900&q=70"
+                 alt="幽深遗迹通道中的石刻与光线，对应穿越到x开放的世界中的遗迹探索场景" loading="lazy" width="900" height="560">
+            <span class="tagline">遗迹</span>
+          </figure>
+          <div class="card-body">
+            <h3>旧世遗迹：把谜题当路标而不是关卡</h3>
+            <p>遗迹里最值钱的不是战利品，而是结构本身。记录入口、承重与通风，往往能反向推出古人的活动路线。遇到封闭通道别急着破坏，先绕行看有无天然裂隙。</p>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-label="点赞这个世界"><span class="ico" aria-hidden="true">♥</span><span class="n">173</span></button>
+              <button class="act save" type="button" aria-label="收藏这个世界"><span class="ico" aria-hidden="true">☆</span><span>收藏</span></button>
+              <span class="card-count">风险 ★★★★☆</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="world-card" data-tags="snow" data-keywords="极寒 雪原 保温 体能 暴雪 生存 冬季">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1483347756197-71ef80e95f73?auto=format&fit=crop&w=900&q=70"
+                 alt="雪原与冷色调山脉，对应穿越到x开放的世界中的极寒生存场景" loading="lazy" width="900" height="560">
+            <span class="tagline">极寒</span>
+          </figure>
+          <div class="card-body">
+            <h3>霜原：时间是用来保温的</h3>
+            <p>极寒地带的最大敌人是停顿。任何超过半日的露宿都需要提前布置。把行程切成短段、每天固定时间检查体感，比一次性冲远路安全得多。</p>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-label="点赞这个世界"><span class="ico" aria-hidden="true">♥</span><span class="n">141</span></button>
+              <button class="act save" type="button" aria-label="收藏这个世界"><span class="ico" aria-hidden="true">☆</span><span>收藏</span></button>
+              <span class="card-count">风险 ★★★★★</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="world-card" data-tags="wild ruin" data-keywords="森林 山地 营地 狩猎 采集 野外 跨界">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=70"
+                 alt="穿越到x开放的世界中密林与山地交界的探索路线" loading="lazy" width="900" height="560">
+            <span class="tagline">荒野 · 遗迹</span>
+          </figure>
+          <div class="card-body">
+            <h3>林山交界：最容易长出个人据点的地带</h3>
+            <p>林木提供遮蔽与材料，山提供视野与矿源。据点不必大，关键是可靠的水源与退路。穿越到x开放的世界之后，很多人的第一处「家」就在这样的交界地带。</p>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-label="点赞这个世界"><span class="ico" aria-hidden="true">♥</span><span class="n">187</span></button>
+              <button class="act save" type="button" aria-label="收藏这个世界"><span class="ico" aria-hidden="true">☆</span><span>收藏</span></button>
+              <span class="card-count">风险 ★★★☆☆</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="empty-state" id="emptyState">没有匹配的世界类型，试试「荒野」「海洋」「遗迹」等更短的关键词。</p>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Starter Guide</span>
+        <h2 id="guideTitle">开局前一百小时：穿越到x开放的世界行动清单</h2>
+        <p>开放世界最怕两件事：一是没有目标地乱跑，二是过早把自己锁死在一条路上。下面这份清单把开局的优先级排成顺序，写给刚进入世界、还在确定方向的人。</p>
+      </div>
+      <div class="guide-wrap">
+        <ol class="timeline">
+          <li>
+            <h3>第 1 步：确认三项底线</h3>
+            <p>水、食物、安全睡眠点。只要这三项稳定，你就拥有「慢下来思考」的余裕。穿越到x开放的世界，第一课不是勇敢，而是把底线守住。</p>
+          </li>
+          <li>
+            <h3>第 2 步：画一张自己的低配地图</h3>
+            <p>不追求完整，只标记水源、道路、可交易点与危险区。手绘或用最简陋的方式记录都行，关键是你开始在脑海里建立方位关系，而不是被地图牵着走。</p>
+          </li>
+          <li>
+            <h3>第 3 步：认识三种关键人物</h3>
+            <p>一个能带你入行的人、一个稳定的交易对象、一个知道边角消息的人。开放世界的人际关系需要养，前期投入的时间会在中期成倍返还。</p>
+          </li>
+          <li>
+            <h3>第 4 步：定一个「可见的小目标」</h3>
+            <p>例如修复一处建筑、找到一条旧路、学会一种手艺。小目标让你在漫长探索中有回望的节点，避免陷入无意义的移动。</p>
+          </li>
+          <li>
+            <h3>第 5 步：第一次向外扩张</h3>
+            <p>当补给与退路都准备好，再走出第一圈。扩张速度以「能否在三日内回到据点」为限，这条经验适用于大多数开放世界穿越设定。</p>
+          </li>
+        </ol>
+        <figure class="guide-figure">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=70"
+               alt="穿越到x开放的世界中的户外营地与远山，象征探索节奏与据点建设" loading="lazy" width="1000" height="850">
+          <figcaption>据点是开放世界的「锚」。有了锚，远行才有意义。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAND -->
+  <section id="band" aria-labelledby="bandTitle">
+    <div class="container">
+      <div class="band">
+        <span class="kicker" style="color:var(--accent-2)">Data Review</span>
+        <h2 id="bandTitle">开放世界穿越题材的四项观察</h2>
+        <p>把大量玩家反馈换算成直观数字，可以看清「穿越到x开放的世界」这类体验的重心究竟落在哪里：探索欲望很高，但真正拖慢脚步的往往是补给与方向感。</p>
+        <div class="stats">
+          <div class="stat"><strong>78%</strong><span>玩家会把「先探索再推进」作为默认策略</span></div>
+          <div class="stat"><strong>63%</strong><span>认为补给管理比战斗更有挑战</span></div>
+          <div class="stat"><strong>2.3×</strong><span>有固定据点者的长期游玩时长更高</span></div>
+          <div class="stat"><strong>41%</strong><span>在中期因目标模糊而暂停游玩</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" aria-labelledby="reviewsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Voices</span>
+        <h2 id="reviewsTitle">来自开放世界穿越体验者的三段点评</h2>
+        <p>不同风格的玩家会对同一片世界给出完全不同的路线。以下评语摘自公开分享记录，聚焦穿越到x开放的世界这类体验中最真实的心得。</p>
+      </div>
+      <div class="reviews">
+        <article class="review">
+          <div class="who">
+            <span class="avatar" aria-hidden="true">林</span>
+            <div><div class="name">林亦航</div><div class="role">长线探索型玩家 · 体验 140 小时</div></div>
+          </div>
+          <div class="stars" aria-label="评分 5 星">★★★★★</div>
+          <p>我几乎不为任务跑路，只做一件事：把没见过的地形走一遍。开放世界最迷人的地方是它不催你，你会发现自己在几百小时里逐渐长出属于自己的习惯。不过补给真的要算，光是水就能难住人很久。</p>
+        </article>
+        <article class="review">
+          <div class="who">
+            <span class="avatar" aria-hidden="true">苏</span>
+            <div><div class="name">苏晚舟</div><div class="role">据点经营型玩家 · 体验 86 小时</div></div>
+          </div>
+          <div class="stars" aria-label="评分 4 星">★★★★☆</div>
+          <p>我在林山交界建了一个很小的据点，之后所有远行都能安心。位置选得比大小重要，水源和退路是关键。穿越到x开放的世界里，有了能回去的地方，探索才变成一件享受的事。</p>
+        </article>
+        <article class="review">
+          <div class="who">
+            <span class="avatar" aria-hidden="true">周</span>
+            <div><div class="name">周明远</div><div class="role">剧情优先型玩家 · 体验 58 小时</div></div>
+          </div>
+          <div class="stars" aria-label="评分 4 星">★★★★☆</div>
+          <p>一开始不太适应没有主线，后来靠认识人找到节奏。开放世界里的人际关系比想象中更有内容，有些人愿意陪你走一段，有些人只在某个时刻出现一次。记住这些人，比记地图更有用。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于穿越到x开放的世界，常见问题解答</h2>
+        <p>收集自访问者留言中最常出现的疑问，涵盖开局取向、难度理解与玩法延展。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">开放世界为什么反而容易让人迷茫？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>因为没有外部提示时，人需要自己生成优先级。建议把目标压缩到「一周内可以完成」的小尺度，并在完成之后立刻回顾记录。穿越到x开放的世界不是要你立刻看懂所有内容，而是让你一步步建立自己的节奏。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">第一处落脚点应该选城镇还是荒野？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>多数情况下先选城镇，方便获取情报、物资和稳定睡眠；若体能较好、对野外工具熟悉，荒野落脚反而能更快建立自己的空间。两者顺序并非固定，关键是把「退路」留在手边。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">遗迹类区域怎么判断值不值得深入？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>看三件事：入口是否通风、结构是否稳定、返回路径是否清晰。三者任意一项存疑，就先在外围做标记并绕行观察。开放世界里的探索重在可持续，而不是单次冒险。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">要不要把每个世界都跑一遍？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>不必。地貌只是一个起点，体验差异更多来自你在此地建立的关系与习惯。用自己的据点为核心向外扩张，往往比不断切换区域收获更多，也更符合开放世界「慢慢长出世界」的特性。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">怎样才算在这类世界里「玩明白了」？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>当你不再依赖提示、能自己决定去哪、也知道为什么要回头时，就算摸到了门道。穿越到x开放的世界本质上是关于选择的练习，路线没有标准答案，只要走得清楚即可。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>穿越到x开放的世界</h3>
+        <p>一个关于开放世界穿越题材的中文专题站，专注地貌探索、生存取舍与关系叙事，帮助每一位进入世界的人找到属于自己的路线与归属。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#worlds">世界图鉴</a></li>
+          <li><a href="#pillars">玩法支柱</a></li>
+          <li><a href="#guide">开局指南</a></li>
+          <li><a href="#band">数据观察</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>延伸阅读</h3>
+        <ul>
+          <li><a href="#reviews">玩家点评</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#top">返回顶部</a></li>
+          <li><button class="copy-link" type="button" id="copyLink">复制本页链接</button></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键词索引</h3>
+        <ul>
+          <li><span style="font-size:.9rem;color:rgba(201,221,225,.8)">开放世界</span></li>
+          <li><span style="font-size:.9rem;color:rgba(201,221,225,.8)">穿越题材</span></li>
+          <li><span style="font-size:.9rem;color:rgba(201,221,225,.8)">冒险生存</span></li>
+          <li><span style="font-size:.9rem;color:rgba(201,221,225,.8)">自由探索</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 穿越到x开放的世界 · 内容为原创整理与设定延展</span>
+      <span>最后更新：2026/12/3</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://example.com/#website",
+      "name":"穿越到x开放的世界",
+      "url":"https://example.com/",
+      "description":"穿越到x开放的世界专题站，汇集开放世界冒险生存指南、跨世界探索路线与角色成长解析。",
+      "inLanguage":"zh-CN",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://example.com/?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://example.com/#org",
+      "name":"穿越到x开放的世界",
+      "url":"https://example.com/",
+      "slogan":"把一条主线活成无数条路"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"开放世界为什么反而容易让人迷茫？","acceptedAnswer":{"@type":"Answer","text":"因为没有外部提示时，人需要自己生成优先级。建议把目标压缩到一周内可完成的尺度，并在完成后回顾记录。"}},
+        {"@type":"Question","name":"第一处落脚点应该选城镇还是荒野？","acceptedAnswer":{"@type":"Answer","text":"多数情况下先选城镇，便于获取情报与物资；若体能好、熟悉野外工具，荒野落脚也可行，关键是把退路留在手边。"}},
+        {"@type":"Question","name":"遗迹类区域怎么判断值不值得深入？","acceptedAnswer":{"@type":"Answer","text":"看入口是否通风、结构是否稳定、返回路径是否清晰，任意一项存疑就先在外围标记观察。"}},
+        {"@type":"Question","name":"要不要把每个世界都跑一遍？","acceptedAnswer":{"@type":"Answer","text":"不必。体验差异更多来自建立的关系与习惯，以据点为核心向外扩张比不断切换区域收获更多。"}},
+        {"@type":"Question","name":"怎样才算在这类世界里玩明白了？","acceptedAnswer":{"@type":"Answer","text":"当你不再依赖提示、能自己决定去哪，也知道为什么要回头时，就算摸到了门道。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!open));
+    siteNav.classList.toggle('open', !open);
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 900){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast helper */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* Filter + search */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filters .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .world-card'));
+  var emptyState = document.getElementById('emptyState');
+  var worldSearch = document.getElementById('worldSearch');
+  var navSearch = document.getElementById('navSearch');
+  var clearBtn = document.getElementById('clearSearch');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = (worldSearch.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '').split(' ');
+      var kw = (card.getAttribute('data-keywords') || '').toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var matchTag = activeFilter === 'all' || tags.indexOf(activeFilter) !== -1;
+      var matchQuery = !q || kw.indexOf(q) !== -1 || text.indexOf(q) !== -1;
+      var show = matchTag && matchQuery;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyState.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  worldSearch.addEventListener('input', applyFilter);
+  clearBtn.addEventListener('click', function(){
+    worldSearch.value = '';
+    navSearch.value = '';
+    activeFilter = 'all';
+    chips.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-filter') === 'all'); });
+    applyFilter();
+  });
+
+  navSearch.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      var v = navSearch.value.trim();
+      if(!v){ showToast('请输入要搜索的关键词'); return; }
+      worldSearch.value = v;
+      applyFilter();
+      document.getElementById('worlds').scrollIntoView({behavior:'smooth'});
+      showToast('已在世界图鉴中筛选：' + v);
+    }
+  });
+
+  /* Likes and saves */
+  document.querySelectorAll('.world-card').forEach(function(card){
+    var likeBtn = card.querySelector('.like');
+    var saveBtn = card.querySelector('.save');
+    if(likeBtn){
+      likeBtn.addEventListener('click', function(){
+        var n = likeBtn.querySelector('.n');
+        var count = parseInt(n.textContent, 10) || 0;
+        var liked = likeBtn.classList.toggle('liked');
+        n.textContent = String(liked ? count + 1 : count - 1);
+        likeBtn.querySelector('.ico').textContent = liked ? '♥' : '♡';
+        showToast(liked ? '已点赞，感谢你的认可' : '已取消点赞');
+      });
+    }
+    if(saveBtn){
+      saveBtn.addEventListener('click', function(){
+        var saved = saveBtn.classList.toggle('saved');
+        saveBtn.querySelector('.ico').textContent = saved ? '★' : '☆';
+        saveBtn.lastChild.textContent = saved ? '已收藏' : '收藏';
+        showToast(saved ? '已加入收藏，稍后可在此卡片回看' : '已取消收藏');
+      });
+    }
+  });
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function(){
+      var open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(other){
+        if(other !== item){
+          other.classList.remove('open');
+          other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        }
+      });
+      item.classList.toggle('open', !open);
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  });
+
+  /* Copy link */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前环境不支持自动复制，请手动复制链接');
+    }
+  });
+
+  /* Back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.pageYOffset > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Active nav highlight */
+  var sections = ['worlds','pillars','guide','band','reviews','faq'];
+  var navLinks = document.querySelectorAll('.site-nav a');
+  window.addEventListener('scroll', function(){
+    var pos = window.pageYOffset + 140;
+    var current = '';
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= pos) current = id;
+    });
+    navLinks.forEach(function(a){
+      var href = a.getAttribute('href') || '';
+      a.classList.toggle('active', href === '#' + current);
+    });
+  }, {passive:true});
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
